@@ -25,26 +25,31 @@ Guia de referência para instalar, configurar, verificar e manter uma workstatio
 
 ## Índice
 
-1. [BIOS e preparação](#passo-1--bios-e-preparação)
-2. [Instalação do Fedora KDE](#passo-2--instalação-do-fedora-kde)
-3. [Primeira atualização](#passo-3--primeira-atualização)
-4. [RPM Fusion](#passo-4--rpm-fusion)
-5. [NVIDIA com Secure Boot e MOK](#passo-5--nvidia-com-secure-boot-e-mok)
-6. [Codecs e aceleração multimídia](#passo-6--codecs-e-aceleração-multimídia)
-7. [Flatpak e Flathub](#passo-7--flatpak-e-flathub)
-8. [Ferramentas básicas](#passo-8--ferramentas-básicas)
-9. [Git e SSH para GitHub](#passo-9--git-e-ssh-para-github)
-10. [Chrome oficial](#passo-10--chrome-oficial)
-11. [VS Code oficial](#passo-11--vs-code-oficial)
-12. [mise, Node, Bun e Python](#passo-12--mise-node-bun-e-python)
-13. [Docker Engine](#passo-13--docker-engine)
-14. [Steam, Proton e jogos](#passo-14--steam-proton-e-jogos)
-15. [Configuração do KDE](#passo-15--configuração-do-kde)
-16. [Aliases](#passo-16--aliases)
-17. [Atualização e manutenção](#passo-17--atualização-e-manutenção)
-18. [Checklist final](#checklist-final)
-19. [Recuperação](#recuperação)
+1. [BIOS e preparação](docs/01-bios-e-preparacao.md)
+2. [Instalação do Fedora KDE](docs/02-instalacao-do-fedora-kde.md)
+3. [Primeira atualização](docs/03-primeira-atualizacao.md)
+4. [RPM Fusion](docs/04-rpm-fusion.md)
+5. [NVIDIA com Secure Boot e MOK](docs/05-nvidia.md)
+6. [Codecs e aceleração multimídia](docs/06-codecs.md)
+7. [Flatpak e Flathub](docs/07-flatpak-e-flathub.md)
+8. [Ferramentas básicas](docs/08-ferramentas-basicas.md)
+9. [Git e SSH para GitHub](docs/09-git-e-ssh-para-github.md)
+10. [Chrome oficial](docs/10-chrome-oficial.md)
+11. [VS Code oficial](docs/11-vs-code-oficial.md)
+12. [mise, Node, Bun e Python](docs/12-mise.md)
+13. [Docker Engine](docs/13-docker.md)
+14. [Steam, Proton e jogos](docs/14-steam-proton-e-jogos.md)
+15. [Configuração do KDE](docs/15-configuracao-do-kde.md)
+16. [Aliases](docs/16-aliases.md)
+17. [Atualização e manutenção](docs/17-atualizacao-e-manutencao.md)
+18. [Checklist final](docs/checklist-final.md)
+19. [Recuperação](docs/recuperacao.md)
+20. [Matriz de instalação](docs/matriz-de-instalacao.md)
+21. [Fontes oficiais](docs/fontes-oficiais.md)
 
+Os passos detalhados agora ficam em arquivos separados dentro de `docs/` para facilitar manutenção.
+
+<!--
 ---
 
 # PASSO 1 — BIOS e preparação
@@ -92,24 +97,11 @@ SecureBoot enabled
 
 ## Problemas comuns
 
-### O pendrive só aparece sem o prefixo UEFI
-
-Recrie-o com Fedora Media Writer e desative o CSM.
-
-### O instalador não inicia com Secure Boot
-
 Use uma imagem oficial do Fedora KDE. Não desative permanentemente o Secure Boot para contornar uma imagem modificada.
 
 ---
 
 # PASSO 2 — Instalação do Fedora KDE
-
-## Objetivo
-
-Instalar o Fedora KDE em modo UEFI usando o particionamento correto.
-
-## Por que esse passo existe
-
 A instalação deve compartilhar com segurança a máquina com outros sistemas e preservar a ESP quando já existir um Windows instalado.
 
 ## Procedimento
@@ -1221,3 +1213,4 @@ exec bash
 - GitHub Docs para SSH
 
 As versões e nomes de pacotes podem mudar. Antes de uma reinstalação futura, valide especialmente os capítulos de NVIDIA, Docker e codecs contra a documentação oficial atual.
+-->
