@@ -36,8 +36,8 @@ O visual reproduzível desta máquina está em [`customization/gnome`](../custom
 - Blur my Shell;
 - Dash to Panel como painel principal;
 - Dash to Dock como alternativa, nunca ativo ao mesmo tempo;
-- Reversal Orange Dark;
+- Reversal Blue Dark;
 - Conky Gotham clássico transparente com SSD, RAM e CPU;
-- Montserrat Light, branco `#F3F3F3` e destaque `#FF3154`.
+- Montserrat Light, branco `#F3F3F3` e destaque laranja `#FF8A32`.
 
 O script de aplicação cria backup das configurações atuais antes de importar os presets. Depois de instalar uma extensão nova no Wayland, encerre e abra novamente a sessão para o GNOME Shell carregá-la.

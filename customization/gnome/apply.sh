@@ -17,6 +17,6 @@ install -m 0644 "${ROOT_DIR}/conky/conky-gotham.desktop" "${HOME}/.config/autost
 dconf load /org/gnome/shell/extensions/blur-my-shell/ < "${ROOT_DIR}/extensions/blur-my-shell.ini"
 dconf load /org/gnome/shell/extensions/dash-to-panel/ < "${ROOT_DIR}/extensions/dash-to-panel.ini"
 gsettings set org.gnome.desktop.interface color-scheme prefer-dark
-gsettings set org.gnome.desktop.interface icon-theme Reversal-orange-dark
+gsettings set org.gnome.desktop.interface icon-theme Reversal-blue-dark
 
 printf '%s\n' 'Configuração aplicada. Saia e entre novamente no GNOME para recarregar as extensões.'

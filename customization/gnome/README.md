@@ -5,9 +5,9 @@ Arquivos reproduzíveis do visual usado nesta máquina.
 ## Visual
 
 - esquema escuro do GNOME;
-- ícones Reversal Orange Dark;
+- ícones Reversal Blue Dark;
 - fonte Montserrat Light no Conky;
-- texto principal `#F3F3F3` e destaque `#FF3154`;
+- texto principal `#F3F3F3` e destaque laranja `#FF8A32`;
 - Gotham clássico transparente no canto superior esquerdo;
 - Blur my Shell com painel transparente;
 - Dash to Panel inferior, preto translúcido, 90% de largura e 48 px de altura.
@@ -22,7 +22,7 @@ Instale pelo Extension Manager:
 - Dash to Panel 73 ou posterior para GNOME 50;
 - Dash to Dock somente se escolher o preset alternativo.
 
-O Reversal deve ser instalado a partir de <https://github.com/yeyushengfan258/Reversal-icon-theme> com `./install.sh -t orange`.
+O Reversal deve ser instalado a partir de <https://github.com/yeyushengfan258/Reversal-icon-theme> com `./install.sh -t blue`.
 
 ## Aplicação
 
