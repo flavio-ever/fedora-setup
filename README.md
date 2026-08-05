@@ -47,6 +47,10 @@ Guia de referência para instalar, configurar, verificar e manter uma máquina F
 20. [Matriz de instalação](docs/matriz-de-instalacao.md)
 21. [Fontes oficiais](docs/fontes-oficiais.md)
 
+## Personalização reproduzível
+
+Os presets, cores, ícones, extensões e arquivos do Conky usados no desktop estão em [customization/gnome](customization/gnome/README.md).
+
 Os passos detalhados agora ficam em arquivos separados dentro de `docs/` para facilitar manutenção.
 
 <!--

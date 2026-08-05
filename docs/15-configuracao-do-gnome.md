@@ -29,4 +29,15 @@ powerprofilesctl get
 
 ## Personalização
 
-Gerencie extensões com o Extension Manager do Flathub. Instale somente versões declaradas como compatíveis com a versão atual do GNOME Shell. Para o visual documentado neste computador, são usados Dash to Dock, Blur my Shell, Conky Gotham e o tema de ícones Reversal.
+Gerencie extensões com o Extension Manager do Flathub. Instale somente versões declaradas como compatíveis com a versão atual do GNOME Shell.
+
+O visual reproduzível desta máquina está em [`customization/gnome`](../customization/gnome/README.md) e inclui:
+
+- Blur my Shell;
+- Dash to Panel como painel principal;
+- Dash to Dock como alternativa, nunca ativo ao mesmo tempo;
+- Reversal Orange Dark;
+- Conky Gotham clássico transparente com SSD, RAM e CPU;
+- Montserrat Light, branco `#F3F3F3` e destaque `#FF3154`.
+
+O script de aplicação cria backup das configurações atuais antes de importar os presets. Depois de instalar uma extensão nova no Wayland, encerre e abra novamente a sessão para o GNOME Shell carregá-la.
