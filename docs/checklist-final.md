@@ -7,6 +7,8 @@
 - [ ] Secure Boot ativado
 - [ ] TPM/PTT ativado
 - [ ] Fedora atualizado
+- [ ] Fedora Workstation/GNOME selecionado
+- [ ] Sessão Wayland ativa
 - [ ] `/boot/efi` montado
 
 ## NVIDIA

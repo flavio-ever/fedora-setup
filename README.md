@@ -1,6 +1,6 @@
-# Fedora KDE Setup
+# Fedora Workstation Setup
 
-Guia de referência para instalar, configurar, verificar e manter uma workstation Fedora KDE voltada a desenvolvimento e jogos.
+Guia de referência para instalar, configurar, verificar e manter uma máquina Fedora Workstation com GNOME voltada a desenvolvimento e jogos.
 
 ## Máquina-alvo
 
@@ -8,8 +8,8 @@ Guia de referência para instalar, configurar, verificar e manter uma workstatio
 - GPU: NVIDIA GeForce RTX 2080 Super
 - Placa-mãe: Gigabyte Z390 Aorus
 - Firmware: UEFI, CSM desativado, TPM/PTT e Secure Boot ativados
-- Sessão gráfica: KDE Plasma em Wayland
-- Distribuição: Fedora KDE 44 ou versão estável atualmente suportada
+- Sessão gráfica: GNOME em Wayland
+- Distribuição: Fedora Workstation 44 ou versão estável atualmente suportada
 
 > Este guia usa verificações entre etapas. Não avance quando a verificação de uma etapa falhar.
 
@@ -26,7 +26,7 @@ Guia de referência para instalar, configurar, verificar e manter uma workstatio
 ## Índice
 
 1. [BIOS e preparação](docs/01-bios-e-preparacao.md)
-2. [Instalação do Fedora KDE](docs/02-instalacao-do-fedora-kde.md)
+2. [Instalação do Fedora Workstation](docs/02-instalacao-do-fedora-workstation.md)
 3. [Primeira atualização](docs/03-primeira-atualizacao.md)
 4. [RPM Fusion](docs/04-rpm-fusion.md)
 5. [NVIDIA com Secure Boot e MOK](docs/05-nvidia.md)
@@ -39,7 +39,7 @@ Guia de referência para instalar, configurar, verificar e manter uma workstatio
 12. [mise, Node, Bun e Python](docs/12-mise.md)
 13. [Docker Engine](docs/13-docker.md)
 14. [Steam, Proton e jogos](docs/14-steam-proton-e-jogos.md)
-15. [Configuração do KDE](docs/15-configuracao-do-kde.md)
+15. [Configuração do GNOME](docs/15-configuracao-do-gnome.md)
 16. [Aliases](docs/16-aliases.md)
 17. [Atualização e manutenção](docs/17-atualizacao-e-manutencao.md)
 18. [Checklist final](docs/checklist-final.md)
@@ -97,16 +97,16 @@ SecureBoot enabled
 
 ## Problemas comuns
 
-Use uma imagem oficial do Fedora KDE. Não desative permanentemente o Secure Boot para contornar uma imagem modificada.
+Use uma imagem oficial do Fedora Workstation. Não desative permanentemente o Secure Boot para contornar uma imagem modificada.
 
 ---
 
-# PASSO 2 — Instalação do Fedora KDE
+# PASSO 2 — Instalação do Fedora Workstation
 A instalação deve compartilhar com segurança a máquina com outros sistemas e preservar a ESP quando já existir um Windows instalado.
 
 ## Procedimento
 
-1. Baixe a imagem oficial Fedora KDE.
+1. Baixe a imagem oficial Fedora Workstation em <https://fedoraproject.org/workstation/download/>.
 2. Grave a imagem com Fedora Media Writer.
 3. Inicie o pendrive pela entrada UEFI.
 4. Escolha idioma e teclado.
@@ -887,7 +887,7 @@ mangohud gamemoderun %command%
 
 ---
 
-# PASSO 15 — Configuração do KDE
+# PASSO 15 — Configuração do GNOME
 
 ## Objetivo
 
@@ -897,7 +897,7 @@ Configurar uma sessão consistente para trabalho e jogos sem ajustes arriscados.
 
 ### Wayland
 
-Use Plasma (Wayland), padrão atual. Verifique:
+Use GNOME (Wayland), padrão atual. Verifique:
 
 ```bash
 echo "$XDG_SESSION_TYPE"
@@ -911,18 +911,12 @@ wayland
 
 ### Tela
 
-System Settings → Display & Monitor:
+Configurações → Monitores:
 
 - Resolução nativa
 - Taxa de atualização máxima estável
 - Escala por monitor
-- Adaptive Sync: habilite apenas se o monitor suportar e não houver flicker
-
-Confirme pelo terminal:
-
-```bash
-kscreen-doctor -o
-```
+- VRR/Adaptive Sync: habilite apenas se o monitor suportar e não houver flicker
 
 ### Energia
 
