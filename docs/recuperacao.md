@@ -8,9 +8,10 @@
 ```bash
 sudo akmods --force --rebuild
 sudo dracut --force
-sudo akmods --status
 modinfo -F signer nvidia
 ```
+
+`akmods --status` não existe aqui; depois do rebuild, confirme a assinatura com `modinfo -F signer nvidia` e, se quiser, o estado do módulo com `find /usr/lib/modules -path '*/extra/nvidia*' -o -path '*/extra/*nvidia*'`.
 
 ## Secure Boot bloqueou a NVIDIA
 

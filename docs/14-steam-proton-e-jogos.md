@@ -34,5 +34,7 @@ Steam → Settings → Compatibility:
 
 ```text
 gamemoderun %command%
-mangohud gamemoderun %command%
+mangohud %command%
 ```
+
+Use `gamemoderun %command%` para GameMode sozinho e `mangohud %command%` para o overlay sozinho. Se quiser combinar os dois, trate a ordem como algo a validar no seu jogo/launcher e confirme que o overlay e o GameMode continuam ativos.

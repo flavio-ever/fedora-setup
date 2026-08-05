@@ -48,10 +48,11 @@ Depois de atualizar kernel ou driver NVIDIA, execute:
 
 ```bash
 sudo akmods --force
-sudo akmods --status
 rpm -q kernel-core
 find /usr/lib/modules -path '*/extra/nvidia*' -o -path '*/extra/*nvidia*'
 ```
+
+`akmods --status` não é um subcomando válido nessa versão; a checagem útil aqui é confirmar a existência dos módulos no diretório de kernels e validar a assinatura com `modinfo` após o reboot.
 
 ## Verificação rápida após reiniciar
 
