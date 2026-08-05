@@ -1,6 +1,7 @@
 # Fontes oficiais principais
 
 - Fedora Docs
+- Download oficial do Fedora Workstation: <https://fedoraproject.org/workstation/download/>
 - RPM Fusion Howtos
 - Docker Docs para Fedora
 - Documentação oficial do Visual Studio Code para Linux
