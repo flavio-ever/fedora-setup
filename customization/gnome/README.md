@@ -10,7 +10,7 @@ Arquivos reproduzíveis do visual usado nesta máquina.
 - texto principal `#F3F3F3` e destaque `#FF3154`;
 - Gotham clássico transparente no canto superior esquerdo;
 - Blur my Shell com painel transparente;
-- Dash to Panel inferior, 90% de largura e 48 px de altura.
+- Dash to Panel inferior, preto translúcido, 90% de largura e 48 px de altura.
 
 O preset alternativo `extensions/dash-to-dock.ini` permite voltar ao dock separado. Não mantenha Dash to Dock e Dash to Panel ativos simultaneamente.
 
