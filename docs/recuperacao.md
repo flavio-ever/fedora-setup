@@ -1,5 +1,121 @@
 # Recuperação
 
+## Recuperar estrutura de diretórios de um ext4 corrompido
+
+Quando nomes e pastas são mais importantes que recuperar apenas o conteúdo, não
+comece pelo PhotoRec: ele normalmente perde a estrutura. Preserve o disco
+original e trabalhe em uma imagem.
+
+### 1. Identifique o disco e verifique a saúde
+
+```bash
+lsblk -o NAME,PATH,SIZE,TYPE,FSTYPE,MOUNTPOINTS,MODEL,SERIAL
+sudo smartctl --all /dev/sdX
+```
+
+Substitua `/dev/sdX` somente depois de conferir modelo, serial e tamanho. Não
+monte o disco com escrita e não salve a imagem nele.
+
+### 2. Crie uma imagem reiniciável com ddrescue
+
+Reserve outro disco com espaço igual ou maior que o disco de origem:
+
+```bash
+mkdir -m 700 -p ~/recovery
+sudo ddrescue --force --no-scrape \
+  /dev/sdX ~/recovery/disco.img ~/recovery/disco.map
+```
+
+O arquivo `.map` permite interromper e retomar a cópia. Nunca inverta origem e
+destino: um erro de dispositivo pode destruir os dados.
+
+### 3. Procure a partição com TestDisk (somente na imagem)
+
+```bash
+testdisk /log ~/recovery/disco.img
+```
+
+Use `Analyse`/`Quick Search`, depois `P`/`List` para tentar listar os arquivos.
+Não escolha opções que escrevam uma nova tabela no disco original.
+
+### 4. Tente superblocos de backup do ext4
+
+Se o TestDisk reconhecer ext4, mas não listar a raiz, `e2fsck -n` pode indicar
+que uma cópia de superbloco existe. Faça apenas verificações sem escrita:
+
+```bash
+e2fsck -fn ~/recovery/disco.img
+```
+
+Com a imagem confirmada como ext4 e um número de superbloco de backup (por
+exemplo, `32768`), liste a raiz ignorando checksums corrompidos:
+
+```bash
+debugfs -c -s 32768 -b 4096 \
+  -R 'ls -l /' ~/recovery/disco.img
+```
+
+Se os nomes aparecerem, extraia a árvore para outro diretório:
+
+```bash
+mkdir -m 700 -p ~/recovery/ext4_recovered
+debugfs -c -s 32768 -b 4096 \
+  -R 'rdump / /home/$USER/recovery/ext4_recovered' \
+  ~/recovery/disco.img
+```
+
+O modo `-c` é importante neste caso: ele permite leitura mesmo quando os
+checksums dos bitmaps estão inconsistentes. A extração pode produzir avisos de
+permissão/ownership; isso não altera a imagem e os arquivos ainda podem ser
+copiados. Valide os arquivos recuperados antes de apagar a imagem.
+
+### 5. Último recurso: PhotoRec
+
+```bash
+photorec /log ~/recovery/disco.img
+```
+
+Use `Whole` quando a tabela/ext4 estiver muito danificada. O PhotoRec recupera
+assinaturas de arquivos, mas normalmente cria nomes genéricos e perde pastas;
+use-o apenas quando a recuperação por metadados não funcionar.
+
+## Enviar a recuperação para o Google Drive no Fedora
+
+O cliente oficial de sincronização do Google Drive não está disponível para
+Fedora. O `rclone` acessa o Drive pela API e permite retomar cópias:
+
+```bash
+sudo dnf install rclone
+rclone config
+```
+
+No assistente, crie um remote novo (`n`), escolha `Google Drive` e conclua a
+autorização no navegador. Confirme o remote antes de copiar:
+
+```bash
+rclone about gdrive:
+rclone lsd gdrive:
+```
+
+Use `copy`, não `sync`, para um backup de recuperação. `copy` não apaga arquivos
+que já estejam no destino:
+
+```bash
+rclone copy ~/recovery/ext4_recovered \
+  gdrive:recuperacao-ext4 \
+  --progress --transfers 4 --checkers 8
+```
+
+Para continuar depois de uma interrupção, execute o mesmo comando novamente.
+Verifique o conteúdo remoto e mantenha a cópia local até confirmar o upload:
+
+```bash
+rclone check ~/recovery/ext4_recovered gdrive:recuperacao-ext4
+```
+
+Não apague a imagem ou os arquivos locais antes dessa verificação. Para dados
+privados, considere configurar um remote `crypt` no rclone antes do upload.
+
 ## Tela preta após atualização
 
 1. No GRUB, inicie o kernel anterior.
