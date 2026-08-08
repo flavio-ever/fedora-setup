@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Conky Gotham
+Comment=Relógio Gotham na área de trabalho
+Exec=/usr/bin/bash -lc "\\$HOME/.config/conky/Gotham/start.sh"
+Terminal=false
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=GNOME;
